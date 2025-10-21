@@ -1,0 +1,35 @@
+<div class="controls">
+  <input
+    placeholder="filter..."
+    #newItemInput
+    (input)="state.setFilter($any($event.target).value)"
+  />
+  <button (click)="addItem(newItemInput)">Add</button>
+</div>
+
+<!-- @if control flow -->
+@if (state.filtered().length === 0) {
+  <p>No items — try adding some.</p>
+} @else {
+  <ul>
+    <!-- @for with mandatory track -->
+    @for (item of state.filtered(); track item.id) {
+      <li>
+        <strong>{{ item.name }}</strong>
+        <small>#{{ item.id }}</small>
+        <button (click)="state.remove(item.id)">remove</button>
+      </li>
+    } @empty {
+      <li>No items</li>
+    }
+  </ul>
+}
+
+<hr />
+
+<!-- Componente pesado diferido -->
+@defer (on viewport) {
+  <app-heavy-image />
+} @placeholder {
+  <p>Cargando imagen importante...</p>
+}
